@@ -107,51 +107,42 @@ export default function Catalog({ lang, t }) {
   };
 
   return (
-    <div className="catalog-page">
+    <section id="catalog" className="section catalog-page">
       <div className="container">
 
-        {/* Breadcrumb Navigation */}
-        <div className="catalog-breadcrumb-wrap">
-          <nav className="catalog-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">{lang === 'en' ? 'Home' : 'ഹോം'}</Link>
-            <span className="breadcrumb-separator">/</span>
-            <span className="breadcrumb-current">{lang === 'en' ? 'Doorcarts Catalog' : 'ഡോർകാർട്സ് കാറ്റലോഗ്'}</span>
-          </nav>
-        </div>
+        {/* Standard Section Header matching Businesses, Media, Careers & Contact */}
+        <div className="section-header animate-fadeIn">
+          <span className="section-label">
+            <Sparkles size={13} />
+            <span>{catalogData.badge || 'DOORCARTS PRODUCT CATALOG'}</span>
+          </span>
 
-        {/* Hero Section */}
-        <div className="catalog-hero animate-fadeIn">
-          <div className="catalog-badge-pill">
-            <Sparkles size={14} className="badge-sparkle-icon" />
-            <span>{catalogData.badge || 'DOORCARTS PRODUCT CATALOG • DIRECT WAREHOUSE SUPPLY'}</span>
-          </div>
-
-          <h1 className="catalog-title">
+          <h1 className="section-title">
             {catalogData.title || (lang === 'en' ? 'Explore Our Building & Living Collections' : 'ഞങ്ങളുടെ പ്രീമിയം ഉൽപ്പന്ന ശേഖരം')}
           </h1>
 
-          <p className="catalog-subtitle">
+          <p className="section-subtitle">
             {catalogData.subtitle || (lang === 'en'
               ? 'Browse premium electrical, luxury chandeliers, designer bathware, and heavy-duty plumbing supplies direct from Doorcarts regional warehouses with instant WhatsApp wholesale quotes.'
               : 'പ്രീമിയം ഇലക്ട്രിക്കൽ സ്വിച്ചുകൾ, അത്യാകർഷകമായ ഷാൻഡിലിയേഴ്സ്, സാനിറ്ററിവെയർ, പ്ലംബിംഗ് സാമഗ്രികൾ നേരിട്ട് കണ്ട് വാട്സാപ്പിൽ ബന്ധപ്പെടൂ.')}
           </p>
 
-          {/* Quick Value Highlights */}
+          {/* Compact Value Highlights */}
           <div className="catalog-trust-strip">
             <div className="catalog-trust-item">
-              <ShieldCheck size={16} color="#d4af37" />
+              <ShieldCheck size={15} color="#d4af37" />
               <span>{lang === 'en' ? '100% Genuine & Certified' : '100% ഒറിജിനൽ ഉൽപ്പന്നങ്ങൾ'}</span>
             </div>
             <div className="catalog-trust-item">
-              <Zap size={16} color="#d4af37" />
+              <Zap size={15} color="#d4af37" />
               <span>{lang === 'en' ? 'Wholesale & Retail Trade Rates' : 'ഹോൾസെയിൽ & റീട്ടെയിൽ നിരക്കുകൾ'}</span>
             </div>
             <div className="catalog-trust-item">
-              <Truck size={16} color="#d4af37" />
+              <Truck size={15} color="#d4af37" />
               <span>{lang === 'en' ? 'Direct Godown Dispatches' : 'നേരിട്ടുള്ള ഗോഡൗൺ സപ്ലൈ'}</span>
             </div>
             <div className="catalog-trust-item">
-              <PhoneCall size={16} color="#d4af37" />
+              <PhoneCall size={15} color="#d4af37" />
               <span>{lang === 'en' ? 'Instant WhatsApp Support' : 'തൽക്ഷണ വാട്സാപ്പ് സപ്പോർട്ട്'}</span>
             </div>
           </div>
@@ -161,7 +152,7 @@ export default function Catalog({ lang, t }) {
             <button 
               type="button" 
               onClick={handleBrochureClick} 
-              className="catalog-brochure-btn"
+              className="btn btn-primary catalog-brochure-btn"
               title="Download Complete Catalog PDF"
             >
               <Download size={17} />
@@ -398,6 +389,6 @@ export default function Catalog({ lang, t }) {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 }
