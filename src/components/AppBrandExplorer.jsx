@@ -19,6 +19,29 @@ import { useCMS } from '../context/CMSContext';
 import { convertDriveUrl } from '../utils/getOptimizedUrl';
 import './AppBrandExplorer.css';
 
+const BRAND_LOGO_FALLBACKS = {
+  'Legrand': 'https://www.google.com/s2/favicons?domain=legrand.com&sz=128',
+  'Loom Solar / Enphase': 'https://www.google.com/s2/favicons?domain=loomsolar.com&sz=128',
+  'Yale / Godrej Smart Locks': 'https://www.google.com/s2/favicons?domain=yalehome.com&sz=128',
+  'Havells': 'https://www.google.com/s2/favicons?domain=havells.com&sz=128',
+  'Finolex Cables & Pipes': 'https://www.google.com/s2/favicons?domain=finolex.com&sz=128',
+  'V-Guard': 'https://www.google.com/s2/favicons?domain=vguard.in&sz=128',
+  'Polycab': 'https://www.google.com/s2/favicons?domain=polycab.com&sz=128',
+  'Astral Pipes': 'https://www.google.com/s2/favicons?domain=astralpipes.com&sz=128',
+  'Cera Sanitaryware': 'https://www.google.com/s2/favicons?domain=cera-india.com&sz=128',
+  'Supreme Pipes': 'https://www.google.com/s2/favicons?domain=supreme.co.in&sz=128',
+  'Crompton / Kirloskar': 'https://www.google.com/s2/favicons?domain=crompton.co.in&sz=128',
+  'Luker / Wipro Lighting': 'https://www.google.com/s2/favicons?domain=wiprolighting.com&sz=128',
+  'Anchor by Panasonic': 'https://www.google.com/s2/favicons?domain=lsin.panasonic.com&sz=128',
+  'GM / GreatWhite Economy': 'https://www.google.com/s2/favicons?domain=gmmodular.com&sz=128',
+  'Kelachandra / Star Pipes': 'https://www.google.com/s2/favicons?domain=kelachandra.com&sz=128',
+  'Parryware / Hindware Essential': 'https://www.google.com/s2/favicons?domain=parryware.in&sz=128',
+  'Surya / Halonix LED': 'https://www.google.com/s2/favicons?domain=surya.co.in&sz=128',
+  'Texmo / Sharp Economy Pumps': 'https://www.google.com/s2/favicons?domain=texmoindustries.com&sz=128',
+  'Microtek / Livguard Value': 'https://www.google.com/s2/favicons?domain=microtekdirect.com&sz=128',
+  'Doorcarts Assured Selection': 'https://www.google.com/s2/favicons?domain=dorekinternational.in&sz=128'
+};
+
 // SVG Brand Logos / Official Emblems
 function BrandLogo({ brandName }) {
   const name = (brandName || '').toLowerCase();
@@ -746,15 +769,16 @@ export default function AppBrandExplorer({ lang = 'en', t = {} }) {
               {filteredBrands.map((brand, idx) => {
                 const tierMeta = getTierMeta(brand.tier);
                 const TierIcon = tierMeta.Icon;
+                const resolvedLogo = brand.logo || BRAND_LOGO_FALLBACKS[brand.name] || '';
 
                 return (
                   <div key={`${brand.name}-${idx}`} className="abe-brand-card">
                     {/* Card Head with Logo & Tier Badge */}
                     <div className="abe-card-head">
                       <div className="abe-brand-logo-frame">
-                        {brand.logo ? (
+                        {resolvedLogo ? (
                           <img
-                            src={convertDriveUrl(brand.logo)}
+                            src={convertDriveUrl(resolvedLogo)}
                             alt={brand.name}
                             className="abe-custom-logo"
                             loading="lazy"
@@ -766,7 +790,7 @@ export default function AppBrandExplorer({ lang = 'en', t = {} }) {
                             }}
                           />
                         ) : null}
-                        <div style={{ display: brand.logo ? 'none' : 'block', width: '100%', height: '100%' }}>
+                        <div style={{ display: resolvedLogo ? 'none' : 'block', width: '100%', height: '100%' }}>
                           <BrandLogo brandName={brand.name} />
                         </div>
                       </div>
