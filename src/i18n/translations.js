@@ -470,7 +470,12 @@ const translations = {
                       "id": "plumbing",
                       "name": "Plumbing & Pipes Godown",
                       "desc": "Industrial CPVC/UPVC pipes, brass valves & underground drainage systems"
-                }
+                },
+          {
+                    "id": "pumps",
+                    "name": "Pump Sets & Motors",
+                    "desc": "Domestic monoblock, submersible borewell, pressure booster & agricultural pumps"
+          }
           ],
           "products": [
                 {
@@ -728,7 +733,71 @@ const translations = {
                             "500L / 1000L / 2000L Options"
                       ],
                       "whatsappMessage": "Hi Doorcarts, please share available capacities and dealership prices for 'Multi-Layer Antibacterial Overhead Water Storage Tank' (Model: DC-PL-404)."
-                }
+                },
+          {
+                    "id": "pm-1",
+                    "category": "pumps",
+                    "name": "Self-Priming Domestic Monoblock Water Pump (0.5 - 1 HP)",
+                    "code": "DC-PM-501",
+                    "badge": "Best Seller",
+                    "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80",
+                    "description": "High-efficiency copper-winding monoblock pump with thermal overload protector for overhead tank filling and domestic supply.",
+                    "specs": [
+                              "100% Copper Winding",
+                              "Thermal Overload Protector",
+                              "Brass Impeller Anti-Rust",
+                              "2-Year Warranty"
+                    ],
+                    "whatsappMessage": "Hi Doorcarts, I am interested in 'Self-Priming Domestic Monoblock Water Pump' (Model: DC-PM-501). Please share wholesale and retail pricing."
+          },
+          {
+                    "id": "pm-2",
+                    "category": "pumps",
+                    "name": "Stainless Steel Submersible Borewell Pump Set",
+                    "code": "DC-PM-502",
+                    "badge": "Heavy Duty",
+                    "image": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80",
+                    "description": "Multi-stage stainless steel borewell submersible pump engineered for deep-well high-head water extraction with sand-guard.",
+                    "specs": [
+                              "SS-304 Corrosion Proof Body",
+                              "High-Head Multi-Stage",
+                              "Sand-Guard Bearing",
+                              "Energy Efficient Motor"
+                    ],
+                    "whatsappMessage": "Hi Doorcarts, please share details and quotation for 'Stainless Steel Submersible Borewell Pump Set' (Model: DC-PM-502)."
+          },
+          {
+                    "id": "pm-3",
+                    "category": "pumps",
+                    "name": "Automatic Hydro-Pneumatic Pressure Booster Pump",
+                    "code": "DC-PM-503",
+                    "badge": "Villa & Luxury",
+                    "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80",
+                    "description": "Silent automatic pressure booster system with 24L pressure tank ensuring uniform high-pressure flow for multi-bathroom showers.",
+                    "specs": [
+                              "Auto Start/Stop Sensor",
+                              "Silent Operation",
+                              "24L Diaphragm Tank",
+                              "Dry-Run Protection"
+                    ],
+                    "whatsappMessage": "Hi Doorcarts, I would like pricing for 'Automatic Hydro-Pneumatic Pressure Booster Pump' (Model: DC-PM-503)."
+          },
+          {
+                    "id": "pm-4",
+                    "category": "pumps",
+                    "name": "Openwell Submersible & Agricultural Dewatering Pump",
+                    "code": "DC-PM-504",
+                    "badge": "Farm & Commercial",
+                    "image": "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80",
+                    "description": "Heavy-duty water-cooled openwell submersible pump designed for agricultural irrigation, farms, and commercial sumps.",
+                    "specs": [
+                              "Water-Filled Cooling",
+                              "Wide Voltage 180V-240V",
+                              "High Discharge Flow",
+                              "No Suction Trouble"
+                    ],
+                    "whatsappMessage": "Hi Doorcarts, please share trade rates for 'Openwell Submersible & Agricultural Dewatering Pump' (Model: DC-PM-504)."
+          }
           ]
     }
   },
@@ -1166,7 +1235,12 @@ const translations = {
                       "id": "plumbing",
                       "name": "പ്ലംബിംഗ് & പൈപ്പ് ഗോഡൗൺ",
                       "desc": "ഇൻഡസ്ട്രിയൽ CPVC/UPVC പൈപ്പുകൾ, ബ്രാസ് വാൽവുകൾ & ഡ്രെയിനേജ് സിസ്റ്റങ്ങൾ"
-                }
+                },
+          {
+                    "id": "pumps",
+                    "name": "പമ്പ് സെറ്റുകൾ & മോട്ടോറുകൾ",
+                    "desc": "ഡൊമസ്റ്റിക് മോണോബ്ലോക്ക്, സബ്മെഴ്‌സിബിൾ ബോർവെൽ, പ്രഷർ ബൂസ്റ്റർ & അഗ്രികൾച്ചറൽ പമ്പുകൾ"
+          }
           ],
           "products": [
                 {
@@ -1424,7 +1498,71 @@ const translations = {
                             "500L / 1000L / 2000L Options"
                       ],
                       "whatsappMessage": "ഹലോ ഡോർകാർട്സ്, നിങ്ങളുടെ കാറ്റലോഗിലെ 'Multi-Layer Antibacterial Overhead Water Storage Tank' (മോഡൽ: DC-PL-404)-നെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങളും ഹോൾസെയിൽ വിലയും അറിയാൻ താല്പര്യമുണ്ട്."
-                }
+                },
+          {
+                    "id": "pm-1",
+                    "category": "pumps",
+                    "name": "Self-Priming Domestic Monoblock Water Pump (0.5 - 1 HP)",
+                    "code": "DC-PM-501",
+                    "badge": "Best Seller",
+                    "image": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80",
+                    "description": "High-efficiency copper-winding monoblock pump with thermal overload protector for overhead tank filling and domestic supply.",
+                    "specs": [
+                              "100% Copper Winding",
+                              "Thermal Overload Protector",
+                              "Brass Impeller Anti-Rust",
+                              "2-Year Warranty"
+                    ],
+                    "whatsappMessage": "ഹലോ ഡോർകാർട്സ്, നിങ്ങളുടെ കാറ്റലോഗിലെ 'Self-Priming Domestic Monoblock Water Pump (0.5 - 1 HP)' (മോഡൽ: DC-PM-501)-നെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങളും വിലയും അറിയാൻ താല്പര്യമുണ്ട്."
+          },
+          {
+                    "id": "pm-2",
+                    "category": "pumps",
+                    "name": "Stainless Steel Submersible Borewell Pump Set",
+                    "code": "DC-PM-502",
+                    "badge": "Heavy Duty",
+                    "image": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80",
+                    "description": "Multi-stage stainless steel borewell submersible pump engineered for deep-well high-head water extraction with sand-guard.",
+                    "specs": [
+                              "SS-304 Corrosion Proof Body",
+                              "High-Head Multi-Stage",
+                              "Sand-Guard Bearing",
+                              "Energy Efficient Motor"
+                    ],
+                    "whatsappMessage": "ഹലോ ഡോർകാർട്സ്, നിങ്ങളുടെ കാറ്റലോഗിലെ 'Stainless Steel Submersible Borewell Pump Set' (മോഡൽ: DC-PM-502)-നെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങളും വിലയും അറിയാൻ താല്പര്യമുണ്ട്."
+          },
+          {
+                    "id": "pm-3",
+                    "category": "pumps",
+                    "name": "Automatic Hydro-Pneumatic Pressure Booster Pump",
+                    "code": "DC-PM-503",
+                    "badge": "Villa & Luxury",
+                    "image": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80",
+                    "description": "Silent automatic pressure booster system with 24L pressure tank ensuring uniform high-pressure flow for multi-bathroom showers.",
+                    "specs": [
+                              "Auto Start/Stop Sensor",
+                              "Silent Operation",
+                              "24L Diaphragm Tank",
+                              "Dry-Run Protection"
+                    ],
+                    "whatsappMessage": "ഹലോ ഡോർകാർട്സ്, നിങ്ങളുടെ കാറ്റലോഗിലെ 'Automatic Hydro-Pneumatic Pressure Booster Pump' (മോഡൽ: DC-PM-503)-നെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങളും വിലയും അറിയാൻ താല്പര്യമുണ്ട്."
+          },
+          {
+                    "id": "pm-4",
+                    "category": "pumps",
+                    "name": "Openwell Submersible & Agricultural Dewatering Pump",
+                    "code": "DC-PM-504",
+                    "badge": "Farm & Commercial",
+                    "image": "https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80",
+                    "description": "Heavy-duty water-cooled openwell submersible pump designed for agricultural irrigation, farms, and commercial sumps.",
+                    "specs": [
+                              "Water-Filled Cooling",
+                              "Wide Voltage 180V-240V",
+                              "High Discharge Flow",
+                              "No Suction Trouble"
+                    ],
+                    "whatsappMessage": "ഹലോ ഡോർകാർട്സ്, നിങ്ങളുടെ കാറ്റലോഗിലെ 'Openwell Submersible & Agricultural Dewatering Pump' (മോഡൽ: DC-PM-504)-നെക്കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങളും വിലയും അറിയാൻ താല്പര്യമുണ്ട്."
+          }
           ]
     }
   }
