@@ -38,8 +38,7 @@ const BRAND_LOGO_FALLBACKS = {
   'Parryware / Hindware Essential': 'https://www.google.com/s2/favicons?domain=parryware.in&sz=128',
   'Surya / Halonix LED': 'https://www.google.com/s2/favicons?domain=surya.co.in&sz=128',
   'Texmo / Sharp Economy Pumps': 'https://www.google.com/s2/favicons?domain=texmoindustries.com&sz=128',
-  'Microtek / Livguard Value': 'https://www.google.com/s2/favicons?domain=microtekdirect.com&sz=128',
-  'Doorcarts Assured Selection': 'https://www.google.com/s2/favicons?domain=dorekinternational.in&sz=128'
+  'Microtek / Livguard Value': 'https://www.google.com/s2/favicons?domain=microtekdirect.com&sz=128'
 };
 
 // SVG Brand Logos / Official Emblems
@@ -488,15 +487,6 @@ const DEFAULT_BRANDS = [
     itemsMl: 'ബജറ്റ് ഹോം ഇൻവെർട്ടറുകളും ബാറ്ററികളും',
     origin: 'Budget Backup',
     color: '#0A2E5D'
-  },
-  {
-    name: 'Doorcarts Assured Selection',
-    tier: 'budget',
-    sector: 'Hardware',
-    itemsEn: 'Factory-Direct Hardware, Fasteners, Tools & Sanitary Essentials',
-    itemsMl: 'ഡോർകാർട്ട്സ് നേരിട്ട് നൽകുന്ന ഹാർഡ്‌വെയർ & ടൂൾസ്',
-    origin: 'Direct Sourcing',
-    color: '#0A2E5D'
   }
 ];
 
@@ -571,6 +561,7 @@ export default function AppBrandExplorer({ lang = 'en', t = {} }) {
     const q = searchQuery.trim().toLowerCase();
 
     return brandsList.filter((b) => {
+      if (b.name === 'Doorcarts Assured Selection') return false;
       const matchesSearch = !q ||
         b.name.toLowerCase().includes(q) ||
         (b.sector && b.sector.toLowerCase().includes(q)) ||
