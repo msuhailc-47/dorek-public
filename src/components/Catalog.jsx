@@ -21,15 +21,28 @@ import translations from '../i18n/translations';
 import './Catalog.css';
 
 export default function Catalog({ lang, t }) {
+  const defaultCatalog = translations[lang]?.catalog || translations.en?.catalog || {};
   const catalogData = (t?.catalog && t.catalog.categories && t.catalog.categories.length > 0)
     ? t.catalog
-    : (translations[lang]?.catalog || translations.en?.catalog || {});
+    : defaultCatalog;
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const categories = catalogData.categories || [];
-  const allProducts = catalogData.products || [];
+  const rawCategories = catalogData.categories || [];
+  const rawProducts = catalogData.products || [];
+
+  const hasPumpsCategory = rawCategories.some(c => c.id === 'pumps');
+  const defaultPumpCat = (defaultCatalog.categories || []).find(c => c.id === 'pumps');
+  const categories = (!hasPumpsCategory && defaultPumpCat)
+    ? [...rawCategories, defaultPumpCat]
+    : rawCategories;
+
+  const hasPumpProducts = rawProducts.some(p => p.category === 'pumps');
+  const defaultPumpProducts = (defaultCatalog.products || []).filter(p => p.category === 'pumps');
+  const allProducts = (!hasPumpProducts && defaultPumpProducts.length > 0)
+    ? [...rawProducts, ...defaultPumpProducts]
+    : rawProducts;
   const whatsappNumber = (catalogData.whatsappNumber || t?.contact?.whatsapp || '+91 8606999350').replace(/[^+\d]/g, '');
 
   // Filter products by category and search query
