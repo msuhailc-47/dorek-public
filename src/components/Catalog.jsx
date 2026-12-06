@@ -20,6 +20,29 @@ import { getOptimizedUrl, convertDriveUrl } from '../utils/getOptimizedUrl';
 import translations from '../i18n/translations';
 import './Catalog.css';
 
+const PRODUCT_IMAGE_MAP = {
+  'DC-SW-101': 'https://web.smarteefi.com/sf-img/product/glass-panel/glass-wifi.webp',
+  'DC-SW-102': 'https://web.smarteefi.com/sf-img/product/glass-panel/glass-wifi.webp',
+  'DC-SW-103': 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80',
+  'DC-SW-104': 'https://images.pexels.com/photos/35573433/pexels-photo-35573433/free-photo-of-high-voltage-electrical-panel-with-circuit-breakers.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'DC-LT-201': 'https://modernchandelier.com/cdn/shop/files/vita-crystal-flush-mount-chandelier-gold-round-23-62-60-cm-warm-white-3000k-1260719528.webp?v=1790926717&width=800',
+  'DC-LT-202': 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+  'DC-LT-203': 'https://www.shutterstock.com/image-photo/modern-ceiling-features-sleek-black-260nw-2745961777.jpg',
+  'DC-LT-204': 'https://images.pexels.com/photos/31735047/pexels-photo-31735047/free-photo-of-modern-ceiling-with-recessed-lighting.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'DC-SN-301': 'https://www.shutterstock.com/image-photo/sleek-white-rimless-wallmounted-toilet-600w-2845984809.jpg',
+  'DC-SN-302': 'https://thumbs.dreamstime.com/b/close-up-new-rain-shower-head-bathroom-against-background-black-tiles-close-up-new-rain-shower-head-117231688.jpg',
+  'DC-SN-303': 'https://media.istockphoto.com/id/1048108610/photo/modern-white-bathroom-sink-with-faucet.jpg?s=612x612&w=0&k=20&c=pcR9YjaCU5jdyk_Ns0ccotlMDbu-H0myRamIauRur3s=',
+  'DC-SN-304': 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+  'DC-PL-401': 'https://www.finolexpipes.com/site/assets/files/144693/frame_1171281540.png',
+  'DC-PL-402': 'https://www.shutterstock.com/image-photo/water-ball-valve-connecting-fitting-260nw-2691775811.jpg',
+  'DC-PL-403': 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80',
+  'DC-PL-404': 'https://www.aquasafewater.in/wp-content/uploads/2026/01/1000-Litre-Aquasafe-SS-Water-Tank.jpg',
+  'DC-PM-501': 'https://c8.alamy.com/comp/2R7YYEP/centrifugal-monobloc-stainless-steel-pump-unit-with-one-open-impeller-and-threaded-sockets-2R7YYEP.jpg',
+  'DC-PM-502': 'https://media.istockphoto.com/id/1313699045/photo/bore-well-submersible-pump.jpg?s=612x612&w=0&k=20&c=qEY3v-0eKSlXUikv-6NtBldoEP2O1baLXH8mejJFyIo=',
+  'DC-PM-503': 'https://static.vecteezy.com/system/resources/thumbnails/074/466/187/small/household-automatic-water-booster-pump-pressure-system-free-photo.jpg',
+  'DC-PM-504': 'https://www.lubipumps.com/media/uploads/products/images/Openwell_Submersible_Pumpset_LHS_-01.webp'
+};
+
 export default function Catalog({ lang, t }) {
   const defaultCatalog = translations[lang]?.catalog || translations.en?.catalog || {};
   const catalogData = (t?.catalog && t.catalog.categories && t.catalog.categories.length > 0)
@@ -258,15 +281,18 @@ export default function Catalog({ lang, t }) {
         {filteredProducts.length > 0 ? (
           <div className="catalog-grid">
             {filteredProducts.map((product) => {
-              const optimizedImg = getOptimizedUrl(product.image);
-              const directDriveImg = convertDriveUrl(product.image);
+              const rawImage = (!product.image || product.image.includes('images.unsplash.com'))
+                ? (PRODUCT_IMAGE_MAP[product.code] || product.image)
+                : product.image;
+              const optimizedImg = getOptimizedUrl(rawImage);
+              const directDriveImg = convertDriveUrl(rawImage);
 
               return (
                 <div key={product.id || product.code} className="catalog-card animate-fadeIn">
                   
                   {/* Card Media Wrapper */}
                   <div className="catalog-card-image-wrap">
-                    {product.image ? (
+                    {rawImage ? (
                       <img
                         src={optimizedImg}
                         alt={product.name}
